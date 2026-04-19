@@ -1,0 +1,28 @@
+# render.yaml - Render.com deployment configuration
+# Deploy your backend to Render with these settings
+
+services:
+  - type: web
+    name: resume-analyzer-api
+    env: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false   # Set manually in Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        sync: false   # Set to your Vercel frontend URL
+      - key: ANTHROPIC_API_KEY
+        sync: false   # Optional - for AI summaries
